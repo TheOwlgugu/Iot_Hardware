@@ -122,11 +122,26 @@ uint8_t WifiConnect(void)
 
     Delay_ms(500);
 
+    {
+        char ip[16];
+
+        if (ESP8266_GetIP(ip))
+        {
+            Display_NetLine(3, ip);
+            Serial3_Printf("STA IP: %s\r\n", ip);
+        }
+        else
+        {
+            Display_NetLine(3, "IP --");
+            Serial3_SendString("STA IP unavailable\r\n");
+        }
+    }
+
     /* 3. 连接 TCP 服务器 */
-    Display_NetLine(3, "TCP...");
+    Display_NetLine(4, "TCP...");
     if (!ESP8266_ConnectServer(config.wifi_ip, config.wifi_port))
     {
-        Display_NetLine(3, "IP ERR");
+        Display_NetLine(4, "TCP ERR");
         Serial3_SendString("TCP fail\r\n");
         return 0;
     }
@@ -136,30 +151,20 @@ uint8_t WifiConnect(void)
     if (config_token[0] != '\0')
     {
         char auth[64];
+        Display_NetLine(4, "AUTH...");
         snprintf(auth, sizeof(auth), "AUTH,%s,%s\n", config.device_id, config_token);
         if (!ESP8266_SendDataWaitFor(auth, "AUTH,OK", 5000))
         {
-            Display_NetLine(3, "AUTH ERR");
+            Display_NetLine(4, "AUTH ERR");
             Serial3_SendString("AUTH fail\r\n");
             return 0;
         }
+        Display_NetLine(4, "AUTH OK");
         Serial3_SendString("AUTH OK\r\n");
     }
-
+    else
     {
-        char ip[16];
-        char line[17];
-
-        if (ESP8266_GetIP(ip))
-        {
-            snprintf(line, sizeof(line), "IP:%s", ip);
-            Display_NetLine(3, line);
-            Serial3_Printf("STA IP: %s\r\n", ip);
-        }
-        else
-        {
-            Display_NetLine(3, "IP ERR");
-        }
+        Display_NetLine(4, "TCP OK");
     }
 
     return 1;

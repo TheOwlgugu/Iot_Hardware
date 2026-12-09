@@ -10,6 +10,7 @@ typedef struct {
     float   humi_val;      // 湿度
     uint16_t co2_val;      // CO2
     uint16_t pm25_val;     // PM2.5
+    float    soil_val;     // 土壤湿度 %
     
     // 数据更新标志位（1表示本次采集有更新）
     uint8_t light_updated;
@@ -17,6 +18,7 @@ typedef struct {
     uint8_t humi_updated;
     uint8_t co2_updated;
     uint8_t pm25_updated;
+    uint8_t soil_updated;
 } SystemData_t;
 
 extern SystemData_t sysData;

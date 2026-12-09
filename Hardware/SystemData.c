@@ -15,4 +15,5 @@ void SystemData_ClearFlags(void)
     sysData.humi_updated = 0;
     sysData.co2_updated = 0;
     sysData.pm25_updated = 0;
+    sysData.soil_updated = 0;
 }

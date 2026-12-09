@@ -58,7 +58,7 @@ uint8_t SetConfig(char *cmd)
         }
         // DATA口(0~3), I2C口(0~2), USART2(0~1), NET(0~3)
         // NET: 0=WiFi深睡 1=LoRa深睡 2=WiFi浅睡 3=LoRa浅睡
-        if (value[0] < '0' || value[0] > '3' ||
+        if (value[0] < '0' || value[0] > '4' ||
             value[1] < '0' || value[1] > '2' ||
             value[2] < '0' || value[2] > '2' ||
             value[3] < '0' || value[3] > '3') 
@@ -182,8 +182,8 @@ void StartLink(void)
     Serial3_SendString("\r\n=== Config Mode ===\r\n");
     Serial3_SendString("Commands:\r\n");
     Serial3_SendString("  set:id=001\r\n");
-    Serial3_SendString("  set:mode=XXXX  (DATA 0-3, I2C 0-2, UART 0-2, NET 0-3)\r\n");
-    Serial3_SendString("                 (1=Light, 2=Buzzer, 3=DS18B20)\r\n");
+    Serial3_SendString("  set:mode=XXXX  (DATA 0-4, I2C 0-2, UART 0-2, NET 0-3)\r\n");
+    Serial3_SendString("                 (1=Light, 2=Buzzer, 3=DS18B20, 4=Soil)\r\n");
     Serial3_SendString("                 (1=AHT21, 2=SCD40)\r\n");
     Serial3_SendString("                 (1=PMS7003, 2=Actuator)\r\n");
     Serial3_SendString("                 (0=WiFi deep, 1=LoRa deep)\r\n");
@@ -201,6 +201,7 @@ void StartLink(void)
     Serial3_SendString("  set:token=32 hex  (device auth, required by server)\r\n");
     Serial3_SendString("  test:net=0/1 - WiFi/LoRa network test (reboot to exit)\r\n");
     Serial3_SendString("  test:bridge=9600 - USART3 <-> RA-08 passthrough (ESC exit)\r\n");
+    Serial3_SendString("  test:burn - isolate USART1 for RA-08 flashing (power-cycle to exit)\r\n");
     Serial3_SendString("  get    - show config\r\n");
     Serial3_SendString("  commit - save to flash\r\n");
     Serial3_SendString("  exit   - save (if changed) and quit\r\n");

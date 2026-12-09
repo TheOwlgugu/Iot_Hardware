@@ -78,6 +78,9 @@ void Display_Runtime(void)
     case DATA_PORT_DS18B20:
         snprintf(line, sizeof(line), "DS18B20 %s", g_portStatus.data_ok ? "OK" : "NO");
         break;
+    case DATA_PORT_SOIL:
+        snprintf(line, sizeof(line), "SOIL %s", g_portStatus.data_ok ? "OK" : "NO");
+        break;
     default:
         snprintf(line, sizeof(line), "DATA OFF");
         break;

@@ -22,8 +22,9 @@ void Display_Boot(void);
 /* 工作模式：四路状态（正常 OK，失败 NO，未配置 OFF） */
 void Display_Runtime(void);
 
-/* 联网引导：第一行网络类型，第二/三行显示进度
- *   WiFi: line1 "NET:WiFi", line2 "WiFi OK/ERR", line3 "IP:x.x.x.x" 或 "IP ERR"
+/* 联网引导：第一行显示网络类型，其余行显示进度
+ *   WiFi: 第二行显示入网结果，第三行显示本机 IPv4 或 "IP --"
+ *         第四行显示 TCP 建连或 AUTH 认证进度及结果
  *   LoRa: line1 "NET:LoRa", line2 "JOIN OK/ERR"
  */
 /* 屏幕供电状态：断电后置 0，后续写操作直接跳过 */

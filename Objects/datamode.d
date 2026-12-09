@@ -41,6 +41,7 @@
 .\objects\datamode.o: .\System\Delay.h
 .\objects\datamode.o: Mode\Aht21Mode.h
 .\objects\datamode.o: Mode\Ds18b20Mode.h
+.\objects\datamode.o: Mode\SoilMode.h
 .\objects\datamode.o: Mode\BuzzerMode.h
 .\objects\datamode.o: Mode\Scd40Mode.h
 .\objects\datamode.o: Mode\Pms7003Mode.h

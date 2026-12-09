@@ -9,7 +9,8 @@ typedef enum
     DATA_PORT_OFF = 0,
     DATA_PORT_LIGHT,
     DATA_PORT_BUZZER,
-    DATA_PORT_DS18B20
+    DATA_PORT_DS18B20,
+    DATA_PORT_SOIL
 } DataPort_t;
 
 /* I2C 口设备（第 1 位） */

@@ -11,6 +11,7 @@ PortStatus_t g_portStatus;
 #include "Delay.h"
 #include "Aht21Mode.h"
 #include "Ds18b20Mode.h"
+#include "SoilMode.h"
 #include "BuzzerMode.h"
 #include "Scd40Mode.h"
 #include "Pms7003Mode.h"
@@ -54,6 +55,12 @@ uint8_t DataMode_Init(void)
             g_portStatus.data_ok = Ds18b20Mode_Init() ? 1 : 0;
             if (g_portStatus.data_ok) Serial3_SendString("DS18B20 OK\r\n");
             else { Serial3_SendString("DS18B20 NO\r\n"); ok = 0; }
+            break;
+
+        case DATA_PORT_SOIL:
+            SoilMode_Init();
+            g_portStatus.data_ok = 1;
+            Serial3_SendString("SOIL OK\r\n");
             break;
 
         default:
@@ -114,6 +121,7 @@ uint16_t DataMode_GetSettleMs(void)
         case DATA_PORT_LIGHT:   ms = 20;  break;
         case DATA_PORT_BUZZER:  ms = 10;  break;
         case DATA_PORT_DS18B20: ms = 20;  break;
+        case DATA_PORT_SOIL:    ms = 100; break;
         default: break;
     }
 
@@ -177,6 +185,20 @@ void DataMode_Read_All(void)
 #if DATAMODE_DEBUG_PRINT
                     Serial3_Printf("T%d\r\n", (int)(t * 100));
 #endif
+                }
+            }
+            break;
+
+        case DATA_PORT_SOIL:
+            {
+                float p;
+                uint16_t raw;
+
+                if (SoilMode_Read(&p, &raw))
+                {
+                    sysData.soil_val = p;
+                    sysData.soil_updated = 1;
+Serial3_Printf("SOIL raw=%u p=%d\r\n", raw, (int)(p * 10));
                 }
             }
             break;
@@ -267,6 +289,7 @@ static uint8_t DataMode_IsPending(uint8_t type)
         case READING_HUMI:  return sysData.humi_updated;
         case READING_CO2:   return sysData.co2_updated;
         case READING_PM25:  return sysData.pm25_updated;
+        case READING_SOIL:  return sysData.soil_updated;
         default:            return 0;
     }
 }
@@ -280,6 +303,7 @@ static int32_t DataMode_Value(uint8_t type)
         case READING_HUMI:  return (int32_t)(sysData.humi_val * 100);
         case READING_CO2:   return (int32_t)sysData.co2_val;
         case READING_PM25:  return (int32_t)sysData.pm25_val;
+        case READING_SOIL:  return (int32_t)(sysData.soil_val * 10);
         default:            return 0;
     }
 }
@@ -293,6 +317,7 @@ static void DataMode_ClearPending(uint8_t type)
         case READING_HUMI:  sysData.humi_updated  = 0; break;
         case READING_CO2:   sysData.co2_updated   = 0; break;
         case READING_PM25:  sysData.pm25_updated  = 0; break;
+        case READING_SOIL:  sysData.soil_updated  = 0; break;
         default: break;
     }
 }
@@ -319,15 +344,15 @@ static uint8_t DataMode_SendOne(uint8_t type, int32_t value)
   */
 uint8_t DataMode_SendNext(void)
 {
-    static const uint8_t order[5] = {
-        READING_LIGHT, READING_TEMP, READING_HUMI, READING_CO2, READING_PM25
+    static const uint8_t order[6] = {
+        READING_LIGHT, READING_TEMP, READING_HUMI, READING_CO2, READING_PM25, READING_SOIL
     };
     static uint8_t next = 0;
     uint8_t i, idx;
 
-    for (i = 0; i < 5; i++)
+    for (i = 0; i < 6; i++)
     {
-        idx = (uint8_t)((next + i) % 5);
+        idx = (uint8_t)((next + i) % 6);
 
         if (DataMode_IsPending(order[idx]))
         {
@@ -338,7 +363,7 @@ uint8_t DataMode_SendNext(void)
 
             if (order[idx] == READING_LIGHT) last_light_sent = (uint8_t)v;
             DataMode_ClearPending(order[idx]);
-            next = (uint8_t)((idx + 1) % 5);
+            next = (uint8_t)((idx + 1) % 6);
             return 1;
         }
     }
@@ -381,12 +406,12 @@ uint8_t DataMode_LightEvent(void)
   */
 uint8_t DataMode_SendPending(void)
 {
-    static const uint8_t order[5] = {
-        READING_LIGHT, READING_TEMP, READING_HUMI, READING_CO2, READING_PM25
+    static const uint8_t order[6] = {
+        READING_LIGHT, READING_TEMP, READING_HUMI, READING_CO2, READING_PM25, READING_SOIL
     };
     uint8_t i, sent = 0;
 
-    for (i = 0; i < 5; i++)
+    for (i = 0; i < 6; i++)
     {
         uint8_t t = order[i];
         int32_t v;

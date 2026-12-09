@@ -910,6 +910,16 @@
               <FileType>5</FileType>
               <FilePath>.\Test\Bridge.h</FilePath>
             </File>
+            <File>
+              <FileName>BurnMode.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Test\BurnMode.c</FilePath>
+            </File>
+            <File>
+              <FileName>BurnMode.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Test\BurnMode.h</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -1049,6 +1059,16 @@
               <FileName>Ds18b20Mode.h</FileName>
               <FileType>5</FileType>
               <FilePath>.\Mode\Ds18b20Mode.h</FilePath>
+            </File>
+            <File>
+              <FileName>SoilMode.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Mode\SoilMode.c</FilePath>
+            </File>
+            <File>
+              <FileName>SoilMode.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Mode\SoilMode.h</FilePath>
             </File>
             <File>
               <FileName>Aht21Mode.c</FileName>

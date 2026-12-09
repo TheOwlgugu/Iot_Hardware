@@ -4,7 +4,7 @@
 
 NodeMode_t g_nodeMode;
 
-static const char *const data_names[]  = { "OFF", "LIGHT", "BUZZER", "DS18B20" };
+static const char *const data_names[]  = { "OFF", "LIGHT", "BUZZER", "DS18B20", "SOIL" };
 static const char *const i2c_names[]   = { "OFF", "AHT21", "SCD40" };
 static const char *const uart2_names[] = { "OFF", "PMS7003", "ACTUATOR" };
 static const char *const net_names[]   = { "WiFi", "LoRa" };
@@ -34,7 +34,7 @@ uint8_t NodeMode_Apply(const char *raw)
     uint8_t d3 = Digit(raw[3]);
 
     /* 位数范围与 StartLink 的校验保持一致 */
-    if (d0 > 3 || d1 > 2 || d2 > 2 || d3 > 3) return 0;
+    if (d0 > 4 || d1 > 2 || d2 > 2 || d3 > 3) return 0;
 
     g_nodeMode.data   = (DataPort_t)d0;
     g_nodeMode.i2c    = (I2cPort_t)d1;
@@ -85,6 +85,7 @@ void NodeMode_LoadFromConfig(void)
 uint8_t NodeMode_ProducesReadings(void)
 {
     if (g_nodeMode.data == DATA_PORT_LIGHT || g_nodeMode.data == DATA_PORT_DS18B20) return 1;
+    if (g_nodeMode.data == DATA_PORT_SOIL) return 1;
     if (g_nodeMode.i2c   != I2C_PORT_OFF) return 1;
     if (g_nodeMode.uart2 == UART2_PORT_PMS7003) return 1;
     return 0;
@@ -92,7 +93,7 @@ uint8_t NodeMode_ProducesReadings(void)
 
 const char *NodeMode_DataName(DataPort_t port)
 {
-    if ((uint8_t)port > (uint8_t)DATA_PORT_DS18B20) return "?";
+    if ((uint8_t)port > (uint8_t)DATA_PORT_SOIL) return "?";
     return data_names[(uint8_t)port];
 }
 

@@ -33,6 +33,7 @@
 .\objects\testmode.o: Test\WiFiTest.h
 .\objects\testmode.o: Test\LoRaTest.h
 .\objects\testmode.o: Test\Bridge.h
+.\objects\testmode.o: Test\BurnMode.h
 .\objects\testmode.o: .\Mode\Network.h
 .\objects\testmode.o: .\Mode\Packet.h
 .\objects\testmode.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\string.h

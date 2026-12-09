@@ -149,7 +149,8 @@ uint8_t ESP8266_GetIP(char *ip_buf)
 {
     ClearRxBuffer();
     Serial_SendString("AT+CIFSR\r\n");
-    if (WaitForResponse("+CIFSR:STAIP,\"", 3000))
+    /* 等到命令结束再解析，STAIP 行可能分多次进串口缓冲区。 */
+    if (WaitForResponse("\r\nOK\r\n", 3000))
     {
         char *start = strstr(rx_buf, "+CIFSR:STAIP,\"");
         if (start)
@@ -159,7 +160,8 @@ uint8_t ESP8266_GetIP(char *ip_buf)
             if (end)
             {
                 int len = end - start;
-                if (len < 16)
+                if (len > 0 && len < 16 &&
+                    !(len == 7 && memcmp(start, "0.0.0.0", 7) == 0))
                 {
                     memcpy(ip_buf, start, len);
                     ip_buf[len] = '\0';
