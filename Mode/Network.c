@@ -93,10 +93,17 @@ static uint8_t Link_TryConnect(void)
 uint8_t Network_ConnectType(uint8_t type)
 {
     /* 网络类型和 LoRa 电源在这里统一处理 */
-    g_connType = (type == NET_LORA) ? NET_LORA : NET_WIFI;
+    uint8_t next_type = (type == NET_LORA) ? NET_LORA : NET_WIFI;
+    if (link_state == LINK_UP && g_connType == next_type) return 1;
 
+    g_connType = next_type;
+    link_state = LINK_DOWN;
     if (g_connType == NET_LORA) Power_Lora_ON();
-    else                        Power_Lora_OFF();
+    else
+    {
+        Power_Lora_OFF();
+        Power_WiFi_Reset(WIFI_RESET_MS, WIFI_BOOT_MS);
+    }
 
     /* 每次连接前先把 USART1 复位到该网络的默认波特率，
        避免上一次探测/桥接留下的波特率影响这一次 */
@@ -109,7 +116,6 @@ uint8_t Network_ConnectType(uint8_t type)
                        (unsigned int)config.wifi_port);
     }
 
-    if (link_state == LINK_UP) return 1;
     return Link_TryConnect();
 }
 

@@ -8,6 +8,9 @@
 #define NETWORK_HEARTBEAT_SEC  60   /* 纯执行器节点的心跳周期（秒，LoRa） */
 #define NETWORK_WIFI_HEARTBEAT_SEC 30  /* WiFi 心跳：短于热点 NAT 空闲超时 */
 
+#define WIFI_RESET_MS  100U
+#define WIFI_BOOT_MS   2500U
+
 #define NET_WIFI  0
 #define NET_LORA  1
 

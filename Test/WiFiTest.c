@@ -12,17 +12,10 @@
 
 static uint32_t s_baud = 115200;
 
-/**
-  * @brief  唤醒 ESP 并探测波特率
-  * @note   若上一次复位时 ESP 正卡在 CIPSEND 的数据窗口，AT 会被当成数据吃掉；
-  *         先等 1 秒再发 "+++" 退出数据模式（命令模式下它只是回 ERROR）
-  */
-static uint8_t KickAndProbe(void)
+static uint8_t ProbeBaud(void)
 {
     static const uint32_t bauds[] = {115200, 74880, 9600, 57600, 38400, 230400};
     uint8_t i;
-
-    ESP8266_Recover();   /* 解卡：填 CIPSEND 窗口 + 退出数据模式 */
 
     for (i = 0; i < sizeof(bauds) / sizeof(bauds[0]); i++)
     {
@@ -43,10 +36,9 @@ static uint8_t KickAndProbe(void)
 static uint8_t WiFiTest_Init(void)
 {
     g_connType = NET_WIFI;             /* Downlink_Poll 用它判断 */
-    Power_Lora_OFF();                  /* 避免 RA-08 同时挂在 USART1 上 */
-    Serial_SetBaudRate(115200);
-    Delay_ms(100);
-    return KickAndProbe();
+    Power_Lora_OFF();
+    Power_WiFi_Reset(WIFI_RESET_MS, WIFI_BOOT_MS);
+    return ProbeBaud();
 }
 
 static uint8_t WiFiTest_Connect(void)

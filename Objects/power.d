@@ -29,3 +29,4 @@
 .\objects\power.o: .\Library\stm32f10x_usart.h
 .\objects\power.o: .\Library\stm32f10x_wwdg.h
 .\objects\power.o: .\Library\misc.h
+.\objects\power.o: .\System\Delay.h

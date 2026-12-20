@@ -11,11 +11,18 @@
 #define LORA_PWR_PORT     GPIOB
 #define LORA_PWR_PIN      GPIO_Pin_1
 
-void Power_Rail_Init(void);        /* 只初始化电源开关引脚，默认全部关断 */
+/* PB5 高电平使 NMOS 导通，拉低 ESP8266 的 EN */
+#define WIFI_RESET_PORT   GPIOB
+#define WIFI_RESET_PIN    GPIO_Pin_5
+
+void Power_Rail_Init(void);
 
 void Power_Sensor_ON(void);
 void Power_Sensor_OFF(void);
 void Power_Lora_ON(void);
 void Power_Lora_OFF(void);
+
+/* V3.0: hold PB5 high, then allow the ESP8266 to boot. */
+void Power_WiFi_Reset(uint32_t reset_ms, uint32_t boot_ms);
 
 #endif
