@@ -1,0 +1,6 @@
+# Keil uVision build outputs and linker reports
+/Objects/
+/Listings/
+
+# Per-user uVision window layouts
+/*.uvguix.*
